@@ -1,0 +1,487 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+:root {
+    --color-primary: rgb(23, 70, 110);
+    --header-text: rgba(245, 245, 245, 0.63);
+    --text-color: rgb(46, 42, 42);
+    --border-color: #ccc;
+    --tab-bg: #eee;
+    --tab-active-bg: #fff;
+    --text-muted: #444;
+    --container-max-width: 1280px;
+    --tab-image-max-width: 400px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 20px;
+
+    /* Paleta em tons de azul (baseada na imagem principal) */
+    --blue-1: #8ab6dc; /* claro */
+    --blue-2: #5490c0;
+    --blue-3: #2b6ea0;
+    --blue-4: #173e6e;
+    --blue-5: #0c213a;
+    --blue-6: #173e6e; /* tom base escuro */
+
+    /* Gradientes por aba */
+    --tab1-grad: linear-gradient(135deg, var(--blue-1), var(--blue-2));
+    --tab2-grad: linear-gradient(135deg, var(--blue-2), var(--blue-3));
+    --tab3-grad: linear-gradient(135deg, var(--blue-3), var(--blue-4));
+    --tab4-grad: linear-gradient(135deg, var(--blue-4), var(--blue-5));
+    --tab5-grad: linear-gradient(135deg, var(--blue-5), var(--blue-6));
+
+    /* Gradientes para estado ativo (ligeramente invertidos) */
+    --tab1-active-grad: linear-gradient(135deg, var(--blue-2), var(--blue-1));
+    --tab2-active-grad: linear-gradient(135deg, var(--blue-3), var(--blue-2));
+    --tab3-active-grad: linear-gradient(135deg, var(--blue-4), var(--blue-3));
+    --tab4-active-grad: linear-gradient(135deg, var(--blue-5), var(--blue-4));
+    --tab5-active-grad: linear-gradient(135deg, var(--blue-6), var(--blue-5));
+}
+
+
+header {
+    font-family: "Bungee", sans-serif;
+    font-weight: 100;
+    font-style: normal;
+    padding: 16px 0;
+    background-color: var(--color-primary);
+    color: var(--header-text);
+}
+
+.container h2,
+.tab-label {
+    font-family: "Momo Signature", cursive;
+    font-weight: 600;
+}
+
+.container h2, .css-tabs {
+    color: var(--text-color);
+}
+
+header nav li {
+    display: inline;
+    margin: 16px;
+    font-size: 18px;
+}
+
+header nav li a {
+    color: rgba(245, 245, 245, 0.63);
+    text-decoration: none;
+}
+
+.container {
+    max-width: var(--container-max-width);
+    width: 100%;
+    margin: 0 auto;
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+section .container img {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+.css-tabs input[type="radio"] {
+    display: none;
+}
+
+.tab-label { 
+    display: inline-block; 
+    padding: 8px 12px;
+    background-color: var(--tab-bg);
+    border: 1px solid var(--border-color);
+    cursor: pointer; /* Indica que é clicável */
+    border-bottom: none; /* Para 'grudar' com o conteúdo */
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: bold;
+    font-size: 14px; /* ajuste opcional de tamanho */
+    color: var(--text-muted);
+    border-radius: 6px;
+    transition: background .2s, color .2s;
+}
+
+
+
+/* Passo 4a - Esconder todos os conteúdos   */
+.tab-content {
+    display: none; 
+}
+
+/* Passo 4b: Estilizar o container principal do conteúdo*/
+.tab-content-container {
+    border: 1px solid var(--border-color); 
+    padding: 20px; 
+    margin-top: -1px; /* Para 'grudar' as labels*/
+    clear: both; /* Para evitar problemas de float */
+}
+
+/* Passo 5a: Mostrar o conteudo ativo */
+/* Regra para a Aba 1 */
+#tab-1:checked ~ .tab-content-container #content-1 {
+    display: block;
+}
+/* Regra para a Aba 2 */
+#tab-2:checked ~ .tab-content-container #content-2 {
+    display: block;
+}
+/* Regra para a Aba 3 */
+#tab-3:checked ~ .tab-content-container #content-3 {
+    display: block;
+}
+/* Regra para a Aba 4 */
+#tab-4:checked ~ .tab-content-container #content-4 {
+    display: block;
+}
+/* Regra para a Aba 5 */
+#tab-5:checked ~ .tab-content-container #content-5 {
+    display: block;
+}
+/* Passo 5b: Estilizar a label ativa */
+.css-tabs input[type="radio"]:checked + .tab-label {
+    background-color: var(--tab-active-bg); /* Cor de fundo diferente para a aba ativa */
+    border-bottom: 1px solid var(--tab-active-bg); /* Efeito flutuante */ 
+}
+
+.tab-content-container img {
+    max-width: var(--tab-image-max-width);
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px 0; /* deixa alinhado à esquerda */
+}
+
+/* cores e efeitos das labels - gradientes em tons de azul */
+.tab-label { transition: background .18s ease, transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+
+/* gradientes por aba (normal) */
+label[for="tab-1"] { background: var(--tab1-grad); color: #fff; }
+label[for="tab-2"] { background: var(--tab2-grad); color: #fff; }
+label[for="tab-3"] { background: var(--tab3-grad); color: #fff; }
+label[for="tab-4"] { background: var(--tab4-grad); color: #fff; }
+label[for="tab-5"] { background: var(--tab5-grad); color: #fff; }
+
+
+
+/* estado ativo (input checked) - gradiente ativo + destaque */
+#tab-1:checked ~ label[for="tab-1"] {
+    background: var(--tab1-active-grad);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(15,30,54,.18);
+    transform: translateY(-4px);
+    z-index: 2;
+}
+
+#tab-2:checked ~ label[for="tab-2"] {
+    background: var(--tab2-active-grad);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(15,30,54,.18);
+    transform: translateY(-4px);
+    z-index: 2;
+}
+
+#tab-3:checked ~ label[for="tab-3"] {
+    background: var(--tab3-active-grad);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(15,30,54,.18);
+    transform: translateY(-4px);
+    z-index: 2;
+}
+
+#tab-4:checked ~ label[for="tab-4"] {
+    background: var(--tab4-active-grad);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(15,30,54,.18);
+    transform: translateY(-4px);
+    z-index: 2;
+}
+
+#tab-5:checked ~ label[for="tab-5"] {
+    background: var(--tab5-active-grad);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(15,30,54,.18);
+    transform: translateY(-4px);
+    z-index: 2;
+}
+
+/* Hover nas labels */
+.tab-label:hover { transform: translateY(-2px); filter: brightness(1.03); }
+
+/* manter contraste e legibilidade quando focado/ativo */
+.tab-label:focus { outline: none; box-shadow: 0 6px 14px rgba(15,30,54,.12); }
+
+/* Estilos para a seção "Lugares para mergulhar" (cartões responsivos) */
+.lugares-mergulhar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.lugares-mergulhar .lugar {
+    background: linear-gradient(180deg, rgba(23,70,110,0.12), rgba(235,246,253,0.95));
+    border: 1px solid rgba(23,70,110,0.16);
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 8px 28px rgba(15,30,54,0.08);
+    color: var(--text-color);
+}
+
+.lugares-mergulhar .lugar h4 {
+    margin: 20px 0 8px 0;
+    font-size: 1.05rem;
+    color: var(--color-primary);
+}
+
+.lugares-mergulhar .lugar p {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.lugares-mergulhar .lugar .thumb {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 520px) {
+    .tab-label { padding: 6px 10px; font-size: 13px; }
+    .lugares-mergulhar { gap: 12px; }
+}
+
+/* Estilo para os perfis na aba 'Quem somos' - cards */
+.perfil-grid {
+    display: grid;
+    gap: 18px;
+    margin: 12px 0 18px;
+    grid-template-columns: 1fr;
+}
+
+.perfil {
+    background: rgba(255,255,255,0.04);
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 10px 24px rgba(15,30,54,0.06);
+    overflow: hidden;
+}
+
+.perfil h4 { margin: 8px 0 10px 0; color: #fff; font-size: 1.05rem; }
+.perfil p { margin: 0; line-height: 1.5; color: rgba(255,255,255,0.92); }
+.tab-content .cta { margin-top: 12px; font-weight: 600; color: rgba(255,255,255,0.95); }
+
+@media (min-width: 820px) {
+    .perfil-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Estilos para card com múltiplas fotos */
+.fotos-multiplo .multi-photos,
+.perfil.fotos-multiplo .multi-photos {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 10px 0 10px;
+}
+.fotos-multiplo .multi-photos img,
+.perfil.fotos-multiplo .multi-photos img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid rgba(255,255,255,0.04);
+}
+
+.multi-photos img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer; /* Mostra a mãozinha ao passar o mouse */
+    transition: transform 0.2s;
+}
+
+.multi-photos img:hover {
+    transform: scale(1.05); /* Pequeno zoom ao passar o mouse */
+}
+
+#lightbox {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 9999;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9); /* Fundo preto transparente */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Classe para mostrar o lightbox (usada pelo JS) */
+#lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    border: 6px solid #fff;
+    border-radius: 4px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    animation: zoom 0.3s;
+}
+
+/* Botão de fechar */
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10000;
+}
+
+.close-lightbox:hover,
+.close-lightbox:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Animação de zoom ao abrir */
+@keyframes zoom {
+    from {transform:scale(0)} 
+    to {transform:scale(1)}
+}
+
+@media (max-width: 720px) {
+    .fotos-multiplo .multi-photos,
+    .perfil.fotos-multiplo .multi-photos { grid-template-columns: 1fr; }
+    .fotos-multiplo .multi-photos img,
+    .perfil.fotos-multiplo .multi-photos img { height: 160px; }
+}
+
+/* Foto do perfil */
+.perfil-photo {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 12px;
+    border: 2px solid rgba(255,255,255,0.04);
+}
+
+@media (min-width: 900px) {
+    .perfil-photo { height: 160px; }
+}
+
+/* Sincronizar o background do container de conteúdo com a aba ativa */
+.tab-content-container {
+    transition: background .28s ease, border-color .28s ease, color .2s ease;
+}
+
+#tab-1:checked ~ .tab-content-container {
+    background: var(--tab1-active-grad);
+    border-color: rgba(10,40,80,0.22);
+    color: #ffffff;
+}
+
+#tab-2:checked ~ .tab-content-container {
+    background: var(--tab2-active-grad);
+    border-color: rgba(10,40,80,0.22);
+    color: #ffffff;
+}
+
+#tab-3:checked ~ .tab-content-container {
+    background: var(--tab3-active-grad);
+    border-color: rgba(10,40,80,0.22);
+    color: #ffffff;
+}
+
+#tab-4:checked ~ .tab-content-container {
+    background: var(--tab4-active-grad);
+    border-color: rgba(10,40,80,0.22);
+    color: #ffffff;
+}
+
+#tab-5:checked ~ .tab-content-container {
+    background: var(--tab5-active-grad);
+    border-color: rgba(10,40,80,0.22);
+    color: #ffffff;
+}
+
+/* Garantir contraste do texto dentro do container de conteúdo */
+.tab-content-container h3,
+.tab-content-container h4,
+.tab-content-container p,
+.tab-content-container .lugar h4,
+.tab-content-container .lugar p {
+    color: inherit;
+}
+
+/* Se os cartões precisarem de fundo claro mesmo com container escuro, mantenha a regra abaixo (opcional)
+.tab-content-container .lugar { background: rgba(255,255,255,0.92); }
+
+/* Estilos do rodapé */
+.site-footer {
+    background: var(--color-primary);
+    color: var(--header-text);
+    padding: 28px 0 12px;
+    margin-top: var(--spacing-lg);
+}
+
+
+.site-footer .footer-inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+
+.site-footer .footer-brand h4 { margin: 0 0 6px 0; color: #fff; }
+.site-footer .footer-brand p { margin: 0; color: rgba(255,255,255,0.85); }
+.site-footer .contact-list { list-style: none; padding: 0; margin: 0; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.site-footer .contact-list li { margin: 0; }
+.site-footer .contact-list a { display: flex; align-items: center; gap: 10px; color: var(--header-text); text-decoration: none; padding: 6px 8px; border-radius: 8px; }
+.site-footer .contact-list a:hover { background: rgba(255,255,255,0.04); }
+.site-footer .contact-list svg { width: 20px; height: 20px; fill: currentColor; display: inline-block; }
+.site-footer .contact-list svg.icon { width: 24px; height: auto; display: inline-block; }
+.site-footer .contact-list svg.icon-youtube { width: 28px; height: auto; fill: unset; }
+.site-footer .contact-list span { font-size: 0.95rem; }
+.site-footer .contact-list svg.icon-youtube { width: 28px; height: auto; fill: unset; }
+.site-footer .contact-list a { gap: 12px; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding: 10px 0; margin-top: 16px; text-align: center; }
+.footer-bottom p { margin: 0; color: rgba(255,255,255,0.75); font-size: 0.9rem; }
+
+@media (max-width: 720px) {
+    .site-footer .footer-inner { flex-direction: column; align-items: flex-start; }
+    .site-footer .contact-list { gap: 8px; }
+}
+
